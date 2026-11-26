@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0C0B09" />
+    <meta name="description" content="Prism, a private memory for AI agents. A view-only demo of its interface: the real shape of the memory, with every word removed." />
+    <title>Prism · view-only demo</title>
+    <script>
+      // Open Prism in its read-only snapshot mode: no engine, no Ask, no Library, data from ./snapshot.json.
+      (function () {
+        var u = new URL(location.href);
+        if (!u.searchParams.has("snapshot")) history.replaceState(null, "", u.pathname + "?snapshot" + u.hash);
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-Bix3QcMI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CkNqArTy.css">
+    <style>
+      #demo-gate {
+        position: fixed; inset: 0; z-index: 2147483000;
+        display: flex; align-items: center; justify-content: center; padding: 24px;
+        background: radial-gradient(1200px 700px at 50% -10%, #3a2414 0%, #140e0a 45%, #0c0b09 100%);
+        color: #efe6dc; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+        transition: opacity .7s ease, visibility .7s ease;
+      }
+      #demo-gate.gone { opacity: 0; visibility: hidden; }
+      #demo-gate .card {
+        max-width: 520px; width: 100%; padding: 36px 34px 30px;
+        border-radius: 22px; background: rgba(255, 244, 232, .045);
+        border: 1px solid rgba(255, 236, 214, .10);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .05);
+        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      }
+      #demo-gate .orb {
+        width: 54px; height: 54px; border-radius: 50%; margin-bottom: 22px;
+        background: radial-gradient(circle at 35% 30%, #ffd9b8 0%, #e79a6b 38%, #8a4a2c 75%, #3b1f12 100%);
+        box-shadow: 0 0 40px rgba(231, 154, 107, .35);
+        animation: breathe 4.5s ease-in-out infinite;
+      }
+      @keyframes breathe { 50% { transform: scale(1.06); box-shadow: 0 0 60px rgba(231, 154, 107, .5); } }
+      @media (prefers-reduced-motion: reduce) { #demo-gate .orb { animation: none; } }
+      #demo-gate .eyebrow { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #b9a48f; margin: 0 0 6px; }
+      #demo-gate h1 { font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; margin: 0 0 16px; color: #fff4ea; }
+      #demo-gate p { margin: 0 0 12px; color: #d9cbbd; }
+      #demo-gate ul { margin: 4px 0 22px; padding: 0; list-style: none; }
+      #demo-gate li { position: relative; padding-left: 18px; margin: 6px 0; color: #cdbdae; font-size: 14px; }
+      #demo-gate li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #e79a6b; opacity: .8; }
+      #demo-gate button {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 600;
+        padding: 12px 20px; border-radius: 999px; color: #1a120c;
+        background: linear-gradient(180deg, #ffd9b8, #e9a477);
+        box-shadow: 0 8px 24px rgba(233, 164, 119, .25);
+        transition: transform .15s ease, box-shadow .15s ease;
+      }
+      #demo-gate button:hover { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(233, 164, 119, .35); }
+      #demo-gate button:focus-visible { outline: 2px solid #ffd9b8; outline-offset: 3px; }
+      #demo-gate .small { margin-top: 18px; font-size: 12.5px; color: #8f7f71; }
+      #demo-gate a { color: #e9b48f; }
+      #demo-badge {
+        position: fixed; right: 14px; bottom: 14px; z-index: 2147482000;
+        padding: 6px 12px; border-radius: 999px; font: 12px/1.4 -apple-system, system-ui, sans-serif;
+        color: #e9d8c8; background: rgba(20, 14, 10, .72); border: 1px solid rgba(255, 236, 214, .12);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <div id="demo-gate" role="dialog" aria-modal="true" aria-labelledby="demo-title">
+      <div class="card">
+        <div class="orb" aria-hidden="true"></div>
+        <p class="eyebrow">View-only demo</p>
+        <h1 id="demo-title">Prism: you get the interface, not the memory</h1>
+        <p>Prism is a private memory I built for my AI agents. It reads my AI chats, notes and documents on my Mac, and my agents search it before they act.</p>
+        <p>What you are about to see is real, with the words taken out:</p>
+        <ul>
+          <li>Each dot is one real piece of my memory, placed and coloured by Prism.</li>
+          <li>Every title, note and summary was removed before this page was built. The text is not hidden here; it was never copied.</li>
+          <li>Private sources (chats, mail, journal) were left out completely, dots included.</li>
+          <li>Ask, search and the library need the engine on my Mac, so they are off.</li>
+        </ul>
+        <button id="demo-enter" type="button">Show me the map</button>
+        <p class="small">Drag to turn the map. Try the views at the top: Sphere, Rings, Hemisphere, Network. · <a href="https://github.com/RM1102/prism-demo">How this demo was made</a></p>
+      </div>
+    </div>
+    <div id="demo-badge" aria-hidden="true">View-only demo · no text</div>
+
+    <script>
+      (function () {
+        var gate = document.getElementById("demo-gate");
+        var btn = document.getElementById("demo-enter");
+        function enter() { gate.classList.add("gone"); setTimeout(function () { gate.remove(); }, 800); }
+        btn.addEventListener("click", enter);
+        btn.focus();
+        document.addEventListener("keydown", function (e) { if (e.key === "Enter" && document.body.contains(gate)) enter(); });
+      })();
+    </script>
+  </body>
+</html>
